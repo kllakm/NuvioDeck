@@ -143,6 +143,7 @@ fun SearchScreen(
         if (
             controllerFocusedNodeId != null &&
             controllerFocusedNodeId != "search_input_field" &&
+            !com.nuvio.app.controller.InAppOskController.isVisible.value &&
             isSearchFocused
         ) {
             runCatching { focusRequester.freeFocus() }
@@ -192,6 +193,31 @@ fun SearchScreen(
     val networkStatusUiState by NetworkStatusRepository.uiState.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     var lastRequestedQuery by rememberSaveable { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(query) {
+        com.nuvio.app.controller.InAppOskController.syncExternalText(query)
+    }
+
+    androidx.compose.runtime.DisposableEffect(addonsUiState.addons) {
+        com.nuvio.app.controller.InAppOskController.registerSession(
+            getText = { query },
+            onTextChange = { updated -> query = updated },
+            onSubmit = {
+                val normalized = query.trim()
+                if (normalized.isNotBlank()) {
+                    lastRequestedQuery = normalized
+                    SearchRepository.search(
+                        query = normalized,
+                        addons = addonsUiState.addons,
+                    )
+                }
+                runCatching { focusManager.clearFocus(force = true) }
+            },
+        )
+        onDispose {
+            com.nuvio.app.controller.InAppOskController.unregisterSession()
+        }
+    }
     var observedOfflineState by remember { mutableStateOf(false) }
     val discoverInFocus by remember(query, listState) {
         derivedStateOf {
@@ -353,7 +379,9 @@ fun SearchScreen(
                                     isTextInput = true,
                                     shape = RoundedCornerShape(16.dp),
                                     onFocused = {
-                                        focusSearchInputAndOpenKeyboard(fromAutoFocus = true)
+                                        if (!com.nuvio.app.controller.InAppOskSettings.shouldUseInAppOsk() || query.isBlank()) {
+                                            focusSearchInputAndOpenKeyboard(fromAutoFocus = true)
+                                        }
                                     },
                                     onSelect = {
                                         focusSearchInputAndOpenKeyboard(fromAutoFocus = false)

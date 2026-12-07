@@ -1470,6 +1470,9 @@ object ControllerFocusEngine {
     }
 
     private fun handleButtonPressed(button: XboxButton): Boolean {
+        if (InAppOskController.handleControllerButton(button)) {
+            return true
+        }
         val current = _focusedNodeId.value?.let { nodes[it] }?.takeIf { it.isVisibleAndValid }
         return when (button) {
             XboxButton.DPadUp -> handleNavigate(ControllerDirection.Up)
@@ -1905,7 +1908,7 @@ object ControllerFocusEngine {
     private fun handleNavigate(direction: ControllerDirection): Boolean {
         hasUserNavigatedOnCurrentRoute = true
         lastNavigationDirection = direction
-        if (PlatformVirtualKeyboard.isKeyboardActive) {
+        if (PlatformVirtualKeyboard.isKeyboardActive && !InAppOskController.isVisible.value) {
             PlatformVirtualKeyboard.hide()
         }
         val overlayNodes = nodes.values.filter { it.zone == ControllerFocusZone.Overlay && it.isVisibleAndValid }

@@ -420,6 +420,28 @@ fun NuvioInputField(
     val resolvedId = remember(controllerFocusId) {
         controllerFocusId.ifEmpty { "nuvio_input_${kotlin.random.Random.nextInt()}" }
     }
+    var textFieldValue by remember {
+        mutableStateOf(
+            androidx.compose.ui.text.input.TextFieldValue(
+                text = value,
+                selection = androidx.compose.ui.text.TextRange(value.length),
+            )
+        )
+    }
+    val oskVisible by com.nuvio.app.controller.InAppOskController.isVisible.collectAsState()
+    val oskCursorPos by com.nuvio.app.controller.InAppOskController.cursorPosition.collectAsState()
+    LaunchedEffect(value, oskVisible, oskCursorPos) {
+        val targetSelection = if (oskVisible) {
+            androidx.compose.ui.text.TextRange(oskCursorPos.coerceIn(0, value.length))
+        } else if (textFieldValue.text != value) {
+            androidx.compose.ui.text.TextRange(value.length)
+        } else {
+            textFieldValue.selection
+        }
+        if (textFieldValue.text != value || textFieldValue.selection != targetSelection) {
+            textFieldValue = textFieldValue.copy(text = value, selection = targetSelection)
+        }
+    }
     if (enableControllerFocus) {
         val isControllerFocused = com.nuvio.app.controller.isControllerNodeFocused(resolvedId)
         LaunchedEffect(isControllerFocused) {
@@ -429,8 +451,13 @@ fun NuvioInputField(
         }
     }
     OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
+        value = textFieldValue,
+        onValueChange = { updated ->
+            textFieldValue = updated
+            if (updated.text != value) {
+                onValueChange(updated.text)
+            }
+        },
         modifier = modifier
             .fillMaxWidth()
             .focusRequester(inputFocusRequester)

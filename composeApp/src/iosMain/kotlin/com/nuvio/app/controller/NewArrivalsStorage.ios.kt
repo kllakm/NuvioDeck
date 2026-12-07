@@ -30,5 +30,14 @@ internal actual object NewArrivalsStorage {
     actual fun saveControllerHintToolbarEnabled(enabled: Boolean) {
         NSUserDefaults.standardUserDefaults.setObject(enabled.toString(), forKey = "controller_hint_toolbar_enabled")
     }
+
+    actual fun loadNativeWindowsKeyboardEnabled(): Boolean {
+        val raw = NSUserDefaults.standardUserDefaults.stringForKey("native_windows_keyboard_enabled")
+        return if (raw == null) true else raw == "true"
+    }
+
+    actual fun saveNativeWindowsKeyboardEnabled(enabled: Boolean) {
+        NSUserDefaults.standardUserDefaults.setObject(enabled.toString(), forKey = "native_windows_keyboard_enabled")
+    }
 }
 

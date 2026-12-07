@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -176,12 +178,16 @@ fun ControllerNavigationHost(
 @Composable
 fun BoxScope.ControllerMainOverlay(currentRoute: Any?) {
     if (currentRoute !is PlayerRoute) {
-        ControllerHintToolbar(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 24.dp, bottom = 20.dp)
-                .zIndex(100f),
-        )
+        val oskVisible by InAppOskController.isVisible.collectAsState()
+        if (!oskVisible) {
+            ControllerHintToolbar(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 24.dp, bottom = 20.dp)
+                    .zIndex(100f),
+            )
+        }
+        InAppOskOverlay()
     }
 }
 

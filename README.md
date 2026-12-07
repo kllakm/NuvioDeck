@@ -58,11 +58,18 @@
   <p><em>Series Details view with IMDb ratings, season tabs, and horizontal episode cards.</em></p>
 </div>
 
+<br />
+
+<div align="center">
+  <img src="screenshots/05-in-app-osk.jpg?v=0.1.37" alt="Built-In Controller On-Screen Keyboard" width="100%" />
+  <p><em>Built-in Xbox-style controller On-Screen Keyboard in Search &amp; Discover (Windows &amp; Linux).</em></p>
+</div>
+
 ---
 
 ## Main Features
 
-- **Native Gamepad Navigation (Windows & Linux):** Out-of-the-box support for Xbox, PlayStation, Nintendo Switch, and Steam Deck controllers (`XInput`/`winmm` on Windows, `joydev`/`evdev` on Linux) with automatic cursor hiding, optional controller button hints, UI sounds, and virtual keyboard support.
+- **Native Gamepad Navigation (Windows & Linux):** Out-of-the-box support for Xbox, PlayStation, Nintendo Switch, and Steam Deck controllers (`XInput`/`winmm` on Windows, `joydev`/`evdev` on Linux) with automatic cursor hiding, optional controller button hints, UI sounds, and a built-in Xbox-style in-app on-screen keyboard for Search.
 - **10-Foot Living-Room Interface:** Floating top navigation bar that auto-hides on scroll, framed Poster hero banner, inline controller dwell previews, Netflix-style Top 10 ranked rows, a customizable **My List** home row, and an optional Frosted Glass backdrop.
 - **Controller-Ready Video Player:** Full D-Pad navigation across the player OSD (seeking, stream sources, audio tracks, and multi-rail subtitle controls), automatic fallback when streams fail or serve debrid error clips, and a toggleable CAM/telesync release filter.
 - **New Arrivals & Release Notifications:** Notification dropdown for recently available HD/4K movies and episodes, plus a **Notify** button on unreleased titles that alerts you once clean streams appear.
@@ -74,8 +81,8 @@
 
 Download the latest installers from [GitHub Releases](https://github.com/kllakm/NuvioDeck/releases/):
 
-- **Windows 10 / 11 (x64):** `NuvioDeck-Windows-x64-0.1.35.msi` or standalone `NuvioDeck.exe`
-- **Linux (x64):** `NuvioDeck-Linux-x86_64-0.1.35.AppImage`, `.deb`, or `.rpm`
+- **Windows 10 / 11 (x64):** `NuvioDeck-Windows-x64-0.1.37.msi` or standalone `NuvioDeck.exe`
+- **Linux (x64):** `NuvioDeck-Linux-x86_64-0.1.37.AppImage`, `.deb`, or `.rpm`
 
 > **Alpha Software:** NuvioDeck is in active alpha development. Please report bugs or controller feedback on [GitHub Issues](https://github.com/kllakm/NuvioDeck/issues).
 

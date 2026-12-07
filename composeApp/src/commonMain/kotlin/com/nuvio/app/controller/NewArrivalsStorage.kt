@@ -7,5 +7,7 @@ internal expect object NewArrivalsStorage {
     fun saveAppSoundsEnabled(enabled: Boolean)
     fun loadControllerHintToolbarEnabled(): Boolean
     fun saveControllerHintToolbarEnabled(enabled: Boolean)
+    fun loadNativeWindowsKeyboardEnabled(): Boolean
+    fun saveNativeWindowsKeyboardEnabled(enabled: Boolean)
 }
 

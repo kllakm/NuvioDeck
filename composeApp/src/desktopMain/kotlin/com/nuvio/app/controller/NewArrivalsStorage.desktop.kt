@@ -26,5 +26,12 @@ internal actual object NewArrivalsStorage {
     actual fun saveControllerHintToolbarEnabled(enabled: Boolean) {
         store.putBoolean("controller_hint_toolbar_enabled", enabled)
     }
+
+    actual fun loadNativeWindowsKeyboardEnabled(): Boolean =
+        store.getBoolean("native_windows_keyboard_enabled") ?: true
+
+    actual fun saveNativeWindowsKeyboardEnabled(enabled: Boolean) {
+        store.putBoolean("native_windows_keyboard_enabled", enabled)
+    }
 }
 

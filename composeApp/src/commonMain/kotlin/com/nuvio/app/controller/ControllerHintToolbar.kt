@@ -77,10 +77,10 @@ object ControllerHintSettings {
     }
 }
 
-private val XboxGreen = Color(0xFF38D430)
-private val XboxRed = Color(0xFFFF3B30)
-private val XboxBlue = Color(0xFF2899FF)
-private val XboxAmber = Color(0xFFFFC800)
+internal val XboxGreen = Color(0xFF38D430)
+internal val XboxRed = Color(0xFFFF3B30)
+internal val XboxBlue = Color(0xFF2899FF)
+internal val XboxAmber = Color(0xFFFFC800)
 private val DarkGlassBackground = Color(16, 16, 18, (255 * 0.68f).toInt())
 private val GlyphWhite = Color.White
 
@@ -396,7 +396,7 @@ private fun CenteredBadgeText(
 }
 
 @Composable
-private fun XboxFaceButtonBadge(
+internal fun XboxFaceButtonBadge(
     letter: String,
     accentColor: Color,
     modifier: Modifier = Modifier,
@@ -418,7 +418,7 @@ private fun XboxFaceButtonBadge(
 }
 
 @Composable
-private fun XboxBumperBadge(
+internal fun XboxBumperBadge(
     label: String,
     modifier: Modifier = Modifier,
 ) {
@@ -441,7 +441,7 @@ private fun XboxBumperBadge(
 }
 
 @Composable
-private fun XboxTriggerBadge(
+internal fun XboxTriggerBadge(
     label: String,
     modifier: Modifier = Modifier,
 ) {
@@ -464,7 +464,7 @@ private fun XboxTriggerBadge(
 }
 
 @Composable
-private fun XboxStickBadge(
+internal fun XboxStickBadge(
     label: String,
     modifier: Modifier = Modifier,
 ) {
@@ -576,7 +576,7 @@ private fun XboxViewBadge(
 }
 
 @Composable
-private fun XboxMenuBadge(
+internal fun XboxMenuBadge(
     modifier: Modifier = Modifier,
 ) {
     Box(
