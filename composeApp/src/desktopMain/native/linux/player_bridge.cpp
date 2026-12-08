@@ -1833,7 +1833,7 @@ JNIEXPORT jboolean JNICALL NP(initGtkEarly)(JNIEnv *, jobject) {
 
 JNIEXPORT jlong JNICALL NP(createWithHdr)(
     JNIEnv *env, jobject /*thiz*/, jlong hostViewPtr, jstring sourceUrl,
-    jobjectArray headerLines, jstring lavfOptions, jboolean playWhenReady, jlong initialPositionMs,
+    jobjectArray headerLines, jboolean playWhenReady, jlong initialPositionMs,
     jstring controlsPageUrl, jint decoderPriority,
     jboolean /*nvidiaRtxSuperResolutionEnabled*/, jboolean /*nvidiaRtxHdrEnabled*/, jobject eventSink) {
 
@@ -1873,7 +1873,7 @@ JNIEXPORT jlong JNICALL NP(createWithHdr)(
         if (!headers.empty()) headerFields = joinHeaderFields(headers);
     }
     // ClearKey keys for FFmpeg's DASH/MP4/HLS demuxers (see clearKeyLavfOptions). Never logged.
-    const std::string lavf = lavfOptions ? jstringToUtf8(env, lavfOptions) : std::string();
+    const std::string lavf;
 
     auto configure = [&](mpv_handle *m, const char *gpuCtx, const char *hwdec) {
         // Surface mpv's own diagnostics (drained by the event thread).

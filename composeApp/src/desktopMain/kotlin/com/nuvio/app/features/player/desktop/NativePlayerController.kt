@@ -68,7 +68,7 @@ internal class NativePlayerController(
         if (rtxHdr) {
             NativePlayerBridge.createWithHdr(hostViewPtr, source, headers, playWhenReady, positionMs, controlsUrl, decoder, rtx, rtxHdr, sink)
         } else {
-            NativePlayerBridge.create(hostViewPtr, source, headers, lavfOptions, playWhenReady, positionMs, controlsUrl, decoder, rtx, sink)
+            NativePlayerBridge.create(hostViewPtr, source, headers, playWhenReady, positionMs, controlsUrl, decoder, rtx, sink)
         }
     },
     private val nativeDispose: (Long) -> Unit = NativePlayerBridge::dispose,

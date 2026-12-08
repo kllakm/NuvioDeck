@@ -2564,7 +2564,6 @@ Java_com_nuvio_app_features_player_desktop_NativePlayerBridge_createWithHdr(
     jlong hostViewPtr,
     jstring sourceUrl,
     jobjectArray headerLines,
-    jstring lavfOptions,
     jboolean playWhenReady,
     jlong initialPositionMs,
     jstring controlsPageUrl,
@@ -2601,7 +2600,6 @@ Java_com_nuvio_app_features_player_desktop_NativePlayerBridge_createWithHdr(
     }
 
     auto player = std::make_shared<WindowsMpvWebPlayer>();
-    player->lavfOptions = jstringToUtf8(env, lavfOptions);
     try {
         player->initialize(
             hostHwnd,
