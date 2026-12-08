@@ -192,14 +192,6 @@ internal fun buildContextHints(
         }
     }
 
-    // 3. Navigation Zone (Sidebar / TopBar)
-    if (focused?.zone == ControllerFocusZone.Navigation) {
-        return listOf(
-            ControllerHintItem(XboxGlyph.LB_RB, "Tabs"),
-            ControllerHintItem(XboxGlyph.B, "Content"),
-        )
-    }
-
     // 3. Screen-specific action button hints
     val xLabel = focused?.secondaryActionLabel?.takeIf { focused.hasSecondaryAction && it.isNotBlank() }
     val yLabel = focused?.tertiaryActionLabel?.takeIf { focused.hasTertiaryAction && it.isNotBlank() }

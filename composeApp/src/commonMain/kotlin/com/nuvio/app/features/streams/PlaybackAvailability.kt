@@ -15,60 +15,30 @@ import com.nuvio.app.features.plugins.PluginRepository
 import com.nuvio.app.features.plugins.PluginsUiState
 import com.nuvio.app.features.servers.ServerRepository
 import com.nuvio.app.features.servers.ServerStreams
+import com.nuvio.app.features.usenet.UsenetRepository
+import com.nuvio.app.features.usenet.UsenetStreamSource
 
 internal fun AddonManifest.supportsStream(type: String, videoId: String): Boolean =
-    supportsResource("stream", MetaDetailsRepository.normalizePlaybackType(type), videoId)
+    supportsResource("stream", type, videoId)
 
 internal fun hasCompatiblePlaybackSource(
     addons: List<ManagedAddon>,
     plugins: PluginsUiState,
     type: String,
     videoId: String,
-): Boolean {
-    val normalizedType = MetaDetailsRepository.normalizePlaybackType(type)
-    return addons.any { it.enabled && it.manifest?.supportsStream(normalizedType, videoId) == true } ||
-        (plugins.pluginsEnabled && plugins.scrapers.any { it.enabled && it.supportsType(normalizedType) })
-}
+): Boolean = addons.any { it.enabled && it.manifest?.supportsStream(type, videoId) == true } ||
+    (plugins.pluginsEnabled && plugins.scrapers.any { it.enabled && it.supportsType(type) })
 
 internal class PlaybackAvailability(
     private val addons: List<ManagedAddon>,
     private val plugins: PluginsUiState,
 ) {
-    fun canStream(type: String, videoId: String): Boolean {
-        val normalizedType = MetaDetailsRepository.normalizePlaybackType(type)
-        return hasCompatiblePlaybackSource(addons, plugins, normalizedType, videoId) ||
+    fun canStream(type: String, videoId: String): Boolean =
+        hasCompatiblePlaybackSource(addons, plugins, type, videoId) ||
             MetaDetailsRepository.findEmbeddedStreams(videoId).isNotEmpty() ||
-            ServerStreams.canServe(normalizedType, videoId)
-    }
-
-    fun canStreamOrResolve(
-        type: String,
-        videoId: String,
-        parentMetaId: String = videoId,
-        seasonNumber: Int? = null,
-        episodeNumber: Int? = null,
-    ): Boolean {
-        val normalizedType = MetaDetailsRepository.normalizePlaybackType(type)
-        val resolvedVideoId = MetaDetailsRepository.peekResolvedVideoId(
-            type = normalizedType,
-            videoId = videoId,
-            parentMetaId = parentMetaId,
-            seasonNumber = seasonNumber,
-            episodeNumber = episodeNumber,
-        )
-        if (canStream(normalizedType, resolvedVideoId)) return true
-        if (parentMetaId.isNotBlank() && canStream(normalizedType, parentMetaId)) return true
-        if (addons.any { it.enabled && it.manifest == null && it.isRefreshing }) return true
-        if (videoId.startsWith("tmdb:", ignoreCase = true) || parentMetaId.startsWith("tmdb:", ignoreCase = true)) {
-            val probeImdbId = if (seasonNumber != null && episodeNumber != null) {
-                "tt0000000:$seasonNumber:$episodeNumber"
-            } else {
-                "tt0000000"
-            }
-            if (canStream(normalizedType, probeImdbId)) return true
-        }
-        return false
-    }
+            ServerStreams.canServe(type, videoId) ||
+            // Built-in sources are searched on play, so a title can play even with no addon installed.
+            UsenetStreamSource.create(type, videoId, season = null, episode = null) != null
 
     fun canPlay(
         type: String,
@@ -76,13 +46,7 @@ internal class PlaybackAvailability(
         parentMetaId: String,
         seasonNumber: Int? = null,
         episodeNumber: Int? = null,
-    ): Boolean = canStreamOrResolve(
-        type = type,
-        videoId = videoId,
-        parentMetaId = parentMetaId,
-        seasonNumber = seasonNumber,
-        episodeNumber = episodeNumber,
-    ) || DownloadsRepository.findPlayableDownload(
+    ): Boolean = canStream(type, videoId) || DownloadsRepository.findPlayableDownload(
         parentMetaId = parentMetaId,
         seasonNumber = seasonNumber,
         episodeNumber = episodeNumber,
@@ -124,7 +88,11 @@ internal fun rememberPlaybackAvailability(): PlaybackAvailability {
         ServerRepository.ensureLoaded()
         ServerRepository.uiState
     }.collectAsStateWithLifecycle()
-    return remember(addons, plugins, downloads, servers.revision) {
+    val usenet by remember {
+        UsenetRepository.ensureLoaded()
+        UsenetRepository.uiState
+    }.collectAsStateWithLifecycle()
+    return remember(addons, plugins, downloads, servers.revision, usenet.sources.ready) {
         PlaybackAvailability(addons.addons, plugins)
     }
 }
