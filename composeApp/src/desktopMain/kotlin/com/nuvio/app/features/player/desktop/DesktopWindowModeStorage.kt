@@ -1,4 +1,4 @@
-﻿package com.nuvio.app.features.player.desktop
+package com.nuvio.app.features.player.desktop
 
 import com.nuvio.app.core.storage.DesktopStorage
 
@@ -15,7 +15,10 @@ internal data class DesktopWindowGeometry(
     val y: Float,
     val width: Float,
     val height: Float,
-)
+) {
+    val hasUsableSize: Boolean
+        get() = width >= 200f && height >= 200f
+}
 
 internal object DesktopWindowModeStorage {
     private const val WasFullscreenKey = "was_fullscreen"
