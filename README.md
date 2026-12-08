@@ -73,7 +73,7 @@
 - **10-Foot Living-Room Interface:** Floating top navigation bar that auto-hides on scroll, framed Poster hero banner, inline controller dwell previews, Netflix-style Top 10 ranked rows, a customizable **My List** home row, and an optional Frosted Glass backdrop.
 - **Controller-Ready Video Player:** Full D-Pad navigation across the player OSD (seeking, stream sources, audio tracks, and multi-rail subtitle controls), automatic fallback when streams fail or serve debrid error clips, and a toggleable CAM/telesync release filter.
 - **New Arrivals & Release Notifications:** Notification dropdown for recently available HD/4K movies and episodes, plus a **Notify** button on unreleased titles that alerts you once clean streams appear.
-- **Side-by-Side Coexistence & Upstream Parity:** Runs alongside upstream NuvioDesktop with isolated settings and cache directories, while staying synced with upstream Nuvio Desktop (`v0.1.38-alpha`) features including Stremio addons, Nuvio plugins, Plex/Jellyfin/Emby/Silo servers, Trakt/Simkl/MDBList tracking, and cloud profile sync.
+- **Side-by-Side Coexistence & Upstream Parity:** Runs alongside upstream NuvioDesktop with isolated settings and cache directories, while staying synced with upstream Nuvio Desktop (`v0.1.38`) features including Stremio addons, Nuvio plugins, Usenet streaming, Plex/Jellyfin/Emby/Silo servers, Trakt/Simkl/MDBList tracking, and cloud profile sync.
 
 ---
 
@@ -81,8 +81,8 @@
 
 Download the latest installers from [GitHub Releases](https://github.com/kllakm/NuvioDeck/releases/):
 
-- **Windows 10 / 11 (x64):** `NuvioDeck-Windows-x64-0.1.37.msi` or standalone `NuvioDeck.exe`
-- **Linux (x64):** `NuvioDeck-Linux-x86_64-0.1.37.AppImage`, `.deb`, or `.rpm`
+- **Windows 10 / 11 (x64):** `NuvioDeck-Windows-x64-0.1.38.msi` or standalone `NuvioDeck.exe`
+- **Linux (x64):** `NuvioDeck-Linux-x86_64-0.1.38.AppImage`, `.deb`, or `.rpm`
 
 > **Alpha Software:** NuvioDeck is in active alpha development. Please report bugs or controller feedback on [GitHub Issues](https://github.com/kllakm/NuvioDeck/issues).
 
