@@ -64,6 +64,7 @@ actual fun PlatformPlayerSurface(
     modifier: Modifier,
     playWhenReady: Boolean,
     initialPositionMs: Long?,
+    initialProgressFraction: Float?,
     initialPositionRequestKey: String?,
     resizeMode: PlayerResizeMode,
     playbackEngine: com.nuvio.app.features.player.AndroidPlaybackEngine?,
@@ -85,6 +86,7 @@ actual fun PlatformPlayerSurface(
     ) {
         NativePlayerSurface(
             sourceUrl = sourceUrl,
+            sourceAudioUrl = sourceAudioUrl,
             sourceAvailable = sourceAvailable,
             sourceHeaders = sourceHeaders,
             clearKeys = clearKeys,
@@ -93,6 +95,7 @@ actual fun PlatformPlayerSurface(
             playWhenReady = playWhenReady,
             resizeMode = resizeMode,
             initialPositionMs = initialPositionMs ?: 0L,
+            initialProgressFraction = initialProgressFraction.resumeStartFraction(initialPositionMs ?: 0L),
             initialPositionRequestKey = initialPositionRequestKey,
             playerControlsState = playerControlsState,
             onPlayerControlsAction = onPlayerControlsAction,
@@ -119,6 +122,7 @@ actual fun PlatformPlayerSurface(
 @Composable
 private fun NativePlayerSurface(
     sourceUrl: String,
+    sourceAudioUrl: String?,
     sourceAvailable: Boolean,
     sourceHeaders: Map<String, String>,
     clearKeys: String?,
@@ -127,6 +131,7 @@ private fun NativePlayerSurface(
     playWhenReady: Boolean,
     resizeMode: PlayerResizeMode,
     initialPositionMs: Long,
+    initialProgressFraction: Float?,
     initialPositionRequestKey: String?,
     playerControlsState: PlayerControlsState,
     onPlayerControlsAction: (PlayerControlsAction) -> Boolean,
@@ -227,7 +232,7 @@ private fun NativePlayerSurface(
         )
     }
 
-    DisposableEffect(controller, sourceAvailable, sourceUrl, playbackHeaders, clearKeys) {
+    DisposableEffect(controller, sourceAvailable, sourceUrl, sourceAudioUrl, playbackHeaders, clearKeys) {
         onDispose { controller.dispose() }
     }
 
@@ -248,6 +253,7 @@ private fun NativePlayerSurface(
         controller,
         sourceAvailable,
         sourceUrl,
+        sourceAudioUrl,
         playbackHeaders,
         clearKeys,
         decoderPriority,
@@ -255,6 +261,7 @@ private fun NativePlayerSurface(
         nvidiaRtxHdrEnabled,
         hostFirstPaintComplete.value,
         initialPositionMs,
+        initialProgressFraction,
         initialPositionRequestKey,
     ) {
         if (!sourceAvailable || !hostFirstPaintComplete.value) {
@@ -263,17 +270,19 @@ private fun NativePlayerSurface(
         delay(16L)
         controller.attach(
             sourceUrl = sourceUrl,
+            sourceAudioUrl = sourceAudioUrl,
             sourceHeaders = playbackHeaders,
             lavfOptions = clearKeys?.let(::clearKeyLavfOptions).orEmpty(),
             playWhenReady = playWhenReady,
             initialPositionMs = initialPositionMs,
+            initialProgressFraction = initialProgressFraction,
             decoderPriority = decoderPriority,
             nvidiaRtxSuperResolutionEnabled = nvidiaRtxSuperResolutionEnabled,
             nvidiaRtxHdrEnabled = nvidiaRtxHdrEnabled,
             onError = { message -> latestOnError.value(message) },
         )
         initialPositionRequestKey?.let { key ->
-            latestOnInitialPositionHandled.value(key, initialPositionMs > 0L)
+            latestOnInitialPositionHandled.value(key, initialPositionMs > 0L || initialProgressFraction != null)
         }
         onControllerReady(readyController)
     }

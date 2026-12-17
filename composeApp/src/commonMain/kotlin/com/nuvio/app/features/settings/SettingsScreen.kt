@@ -735,7 +735,6 @@ private fun MobileSettingsScreen(
                     onHomescreenClick = onHomescreenClick,
                     onMetaScreenClick = onMetaScreenClick,
                     onStreamsClick = { onPageChange(SettingsPage.Streams) },
-                    onCollectionsClick = onCollectionsClick,
                     onContinueWatchingClick = onContinueWatchingClick,
                     onPosterCustomizationClick = { onPageChange(SettingsPage.PosterCustomization) },
                     onHoverPreviewClick = { onPageChange(SettingsPage.HoverPreview) },
@@ -786,8 +785,11 @@ private fun MobileSettingsScreen(
                     showPluginsEntry = AppFeaturePolicy.pluginsEnabled,
                     onAddonsClick = onAddonsClick,
                     onPluginsClick = onPluginsClick,
+                    onCatalogsClick = onHomescreenClick,
+                    onCollectionsClick = onCollectionsClick,
                     onMediaServersClick = { onPageChange(SettingsPage.MediaServers) },
                 )
+                SettingsPage.Catalogs -> item {}
                 SettingsPage.Usenet -> usenetSettingsContent(
                     isTablet = false,
                     onSortingClick = { onPageChange(SettingsPage.UsenetSorting) },
@@ -1205,7 +1207,6 @@ private fun TabletSettingsScreen(
                             onHomescreenClick = { openInlinePage(SettingsPage.Homescreen) },
                             onMetaScreenClick = { openInlinePage(SettingsPage.MetaScreen) },
                             onStreamsClick = { openInlinePage(SettingsPage.Streams) },
-                            onCollectionsClick = { openInlinePage(SettingsPage.Collections) },
                             onContinueWatchingClick = { openInlinePage(SettingsPage.ContinueWatching) },
                             onPosterCustomizationClick = { openInlinePage(SettingsPage.PosterCustomization) },
                             onHoverPreviewClick = { openInlinePage(SettingsPage.HoverPreview) },
@@ -1256,8 +1257,11 @@ private fun TabletSettingsScreen(
                             showPluginsEntry = AppFeaturePolicy.pluginsEnabled,
                             onAddonsClick = { openInlinePage(SettingsPage.Addons) },
                             onPluginsClick = { openInlinePage(SettingsPage.Plugins) },
+                            onCatalogsClick = { openInlinePage(SettingsPage.Homescreen) },
+                            onCollectionsClick = { openInlinePage(SettingsPage.Collections) },
                             onMediaServersClick = { openInlinePage(SettingsPage.MediaServers) },
                         )
+                        SettingsPage.Catalogs -> item {}
                         SettingsPage.Usenet -> usenetSettingsContent(
                             isTablet = true,
                             onSortingClick = { openInlinePage(SettingsPage.UsenetSorting) },

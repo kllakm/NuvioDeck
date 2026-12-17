@@ -75,11 +75,13 @@ class NativePlayerControllerTeardownTest {
         val disposedA = CountDownLatch(1)
         val disposedB = CountDownLatch(1)
         val createdSources = Collections.synchronizedList(mutableListOf<String>())
+        val resumeRequests = Collections.synchronizedList(mutableListOf<Pair<Long, Float>>())
         val disposedHandles = Collections.synchronizedList(mutableListOf<Long>())
         val controller = NativePlayerController(
             host = NativePlayerHost(),
-            nativeCreate = { _, source, _, _, _, _, _, _, _, _, _ ->
+            nativeCreate = { _, source, _, _, _, positionMs, _, _, _, _, _ ->
                 createdSources += source
+                resumeRequests += positionMs to 0f
                 when (source) {
                     sourceA -> {
                         createAStarted.countDown()
@@ -111,6 +113,7 @@ class NativePlayerControllerTeardownTest {
             sourceHeaders = emptyMap(),
             playWhenReady = true,
             initialPositionMs = 0L,
+            initialProgressFraction = 0.4f,
             decoderPriority = 0,
             nvidiaRtxSuperResolutionEnabled = false,
             onError = {},
@@ -122,7 +125,8 @@ class NativePlayerControllerTeardownTest {
             sourceUrl = sourceB,
             sourceHeaders = emptyMap(),
             playWhenReady = true,
-            initialPositionMs = 0L,
+            initialPositionMs = 20_000L,
+            initialProgressFraction = 0.75f,
             decoderPriority = 0,
             nvidiaRtxSuperResolutionEnabled = false,
             onError = {},
@@ -138,6 +142,7 @@ class NativePlayerControllerTeardownTest {
         SwingUtilities.invokeAndWait {}
 
         assertEquals(listOf(sourceA, sourceB), createdSources.toList())
+        assertEquals(listOf(0L to 0.4f, 20_000L to 0f), resumeRequests.toList())
         assertEquals(listOf(41L, 42L), disposedHandles.toList())
         assertNull(controller.pendingSourceForTest())
     }
