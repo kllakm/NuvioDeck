@@ -2,7 +2,6 @@ package com.nuvio.app
 import com.nuvio.app.controller.ControllerGateOverlay
 import com.nuvio.app.controller.nuvioAppBackground
 
-import com.nuvio.app.features.settings.PreloadAppBrandWordmark
 import com.nuvio.app.features.settings.ThemeSettingsRepository
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
@@ -126,7 +125,6 @@ internal fun AppGate(
     nativeProfileSwitcherController: NativeProfileSwitcherController?,
     appGateController: AppGateController?,
 ) {
-    PreloadAppBrandWordmark()
     if (bypassAppGate) {
         MainAppContent(
             initialTab = initialTab,
@@ -615,6 +613,8 @@ internal fun AppGate(
                 backdropVisible = gateScreen != AppGateScreen.Loading.name,
                 backdropColor = hoveredProfileColor,
                 showProfiles = launchScreenShowsProfiles,
+                playIntro = false,
+                onIntroFinished = {},
                 onLoadingShown = ::completeProfileSelection,
                 modifier = Modifier.fillMaxSize(),
             ) {

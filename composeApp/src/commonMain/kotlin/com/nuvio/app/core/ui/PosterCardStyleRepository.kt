@@ -1,5 +1,6 @@
 package com.nuvio.app.core.ui
 
+import com.nuvio.app.features.details.MetaScreenBackgroundMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,6 +13,7 @@ import kotlin.math.roundToInt
 internal const val DefaultPosterCardWidthDp = 126
 internal const val DefaultPosterCardHeightDp = 189
 internal const val DefaultPosterCardCornerRadiusDp = 12
+private val DefaultHomeBackgroundMode = MetaScreenBackgroundMode.Normal
 internal const val DefaultHoverPreviewOpenDelayMillis = 500
 internal const val MinHoverPreviewOpenDelayMillis = 500
 internal const val MaxHoverPreviewOpenDelayMillis = 5_000
@@ -48,8 +50,11 @@ private data class StoredPosterCardStylePreferences(
     val hoverPreviewTrailerEnabled: Boolean = false,
     val hoverPreviewTrailerSoundEnabled: Boolean = false,
     val hoverPreviewTrailerStartSeconds: Int = DefaultHoverPreviewTrailerStartSeconds,
+    val homeHeroTrailerEnabled: Boolean = false,
+    val homeBackgroundMode: String? = null,
     val alwaysShowLandscapeClearlogo: Boolean = false,
     val animatedArtworkMode: String = AnimatedArtworkMode.Always.name,
+    val showLibraryBadge: Boolean = true,
 )
 
 data class PosterCardStyleUiState(
@@ -63,8 +68,11 @@ data class PosterCardStyleUiState(
     val hoverPreviewTrailerEnabled: Boolean = false,
     val hoverPreviewTrailerSoundEnabled: Boolean = false,
     val hoverPreviewTrailerStartSeconds: Int = DefaultHoverPreviewTrailerStartSeconds,
+    val homeHeroTrailerEnabled: Boolean = false,
+    val homeBackgroundMode: MetaScreenBackgroundMode = DefaultHomeBackgroundMode,
     val alwaysShowLandscapeClearlogo: Boolean = false,
     val animatedArtworkMode: AnimatedArtworkMode = AnimatedArtworkMode.Always,
+    val showLibraryBadge: Boolean = true,
 )
 
 object PosterCardStyleRepository {
@@ -175,6 +183,27 @@ object PosterCardStyleRepository {
         ensureLoaded()
         if (_uiState.value.animatedArtworkMode == mode) return
         _uiState.value = _uiState.value.copy(animatedArtworkMode = mode)
+        persist()
+    }
+
+    fun setHomeHeroTrailerEnabled(enabled: Boolean) {
+        ensureLoaded()
+        if (_uiState.value.homeHeroTrailerEnabled == enabled) return
+        _uiState.value = _uiState.value.copy(homeHeroTrailerEnabled = enabled)
+        persist()
+    }
+
+    fun setHomeBackgroundMode(mode: MetaScreenBackgroundMode) {
+        ensureLoaded()
+        if (_uiState.value.homeBackgroundMode == mode) return
+        _uiState.value = _uiState.value.copy(homeBackgroundMode = mode)
+        persist()
+    }
+
+    fun setShowLibraryBadge(enabled: Boolean) {
+        ensureLoaded()
+        if (_uiState.value.showLibraryBadge == enabled) return
+        _uiState.value = _uiState.value.copy(showLibraryBadge = enabled)
         persist()
     }
 

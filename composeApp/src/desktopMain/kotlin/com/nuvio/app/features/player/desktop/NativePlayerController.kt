@@ -173,11 +173,13 @@ internal class NativePlayerController(
 
     fun attach(
         sourceUrl: String,
+        sourceAudioUrl: String? = null,
         sourceHeaders: Map<String, String>,
         // libmpv `demuxer-lavf-o` value (ClearKey keys), empty for clear streams.
         lavfOptions: String = "",
         playWhenReady: Boolean,
         initialPositionMs: Long,
+        initialProgressFraction: Float? = null,
         decoderPriority: Int,
         nvidiaRtxSuperResolutionEnabled: Boolean,
         nvidiaRtxHdrEnabled: Boolean = false,
