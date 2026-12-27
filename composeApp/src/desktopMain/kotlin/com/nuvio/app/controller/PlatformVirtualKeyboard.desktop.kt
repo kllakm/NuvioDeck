@@ -12,6 +12,7 @@ actual object PlatformVirtualKeyboard {
     actual val isInAppOskSupported: Boolean = true
 
     actual fun show(fromAutoFocus: Boolean) {
+        if (!ControllerManager.isControllerActive.value) return
         if (InAppOskSettings.shouldUseInAppOsk()) {
             InAppOskController.openRegistered(fromAutoFocus = fromAutoFocus)
             return
