@@ -1,6 +1,7 @@
 package com.nuvio.app.controller
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -144,6 +145,7 @@ object InAppOskController {
     }
 
     fun openRegistered(fromAutoFocus: Boolean = false) {
+        if (!ControllerManager.isControllerActive.value) return
         if (onTextChangeCallback == null) return
         val now = EpisodeReleaseDatePlatform.nowEpochMs()
         if (fromAutoFocus && now < suppressAutoOpenUntilMs) return
@@ -289,10 +291,17 @@ private val OskSideColWidth = 96.dp
 @Composable
 fun BoxScope.InAppOskOverlay(modifier: Modifier = Modifier) {
     val visible by InAppOskController.isVisible.collectAsState()
+    val isControllerActive by ControllerManager.isControllerActive.collectAsState()
     val text by InAppOskController.text.collectAsState()
     val cursorPos by InAppOskController.cursorPosition.collectAsState()
     val shiftMode by InAppOskController.shiftMode.collectAsState()
     val symbolMode by InAppOskController.symbolMode.collectAsState()
+
+    LaunchedEffect(visible, isControllerActive) {
+        if (visible && !isControllerActive) {
+            InAppOskController.dismiss()
+        }
+    }
 
     AnimatedVisibility(
         visible = visible,

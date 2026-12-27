@@ -135,7 +135,9 @@ fun SearchScreen(
                 runCatching { focusRequester.requestFocus() }
                 delay(16)
             }
-            com.nuvio.app.controller.PlatformVirtualKeyboard.show(fromAutoFocus = fromAutoFocus)
+            if (com.nuvio.app.controller.ControllerManager.isControllerActive.value) {
+                com.nuvio.app.controller.PlatformVirtualKeyboard.show(fromAutoFocus = fromAutoFocus)
+            }
         }
     }
 
@@ -379,7 +381,7 @@ fun SearchScreen(
                                     isTextInput = true,
                                     shape = RoundedCornerShape(16.dp),
                                     onFocused = {
-                                        if (!com.nuvio.app.controller.InAppOskSettings.shouldUseInAppOsk() || query.isBlank()) {
+                                        if (com.nuvio.app.controller.ControllerManager.isControllerActive.value && (!com.nuvio.app.controller.InAppOskSettings.shouldUseInAppOsk() || query.isBlank())) {
                                             focusSearchInputAndOpenKeyboard(fromAutoFocus = true)
                                         }
                                     },

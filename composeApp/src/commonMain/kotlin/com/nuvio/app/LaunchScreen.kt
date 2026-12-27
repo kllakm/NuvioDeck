@@ -88,37 +88,13 @@ internal fun LaunchScreen(
 
 @Composable
 private fun LoadingContent(playIntro: Boolean, onIntroFinished: () -> Unit) {
-    val initialLaunch = remember { playIntro }
-    val wordmarkHeight = 49.dp
-    val indicatorSize = NuvioTokens.Space.s40
-    val indicatorState = remember { MutableTransitionState(false) }
-    indicatorState.targetState = !playIntro
+    LaunchedEffect(playIntro) {
+        if (playIntro) onIntroFinished()
+    }
     Box(
-        modifier = Modifier.fillMaxSize().then(
-            if (initialLaunch) Modifier.background(MaterialTheme.nuvio.colors.background) else Modifier,
-        ),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        if (initialLaunch) {
-            LaunchAnimation(onFinished = onIntroFinished)
-        } else {
-            AppBrandWordmark(
-                icon = launchWordmarkIcon,
-                contentDescription = stringResource(Res.string.app_brand_name),
-                modifier = Modifier.height(wordmarkHeight),
-            )
-        }
-        AnimatedVisibility(
-            visibleState = indicatorState,
-            modifier = Modifier.offset(y = (wordmarkHeight + indicatorSize) / 2 + MaterialTheme.nuvio.spacing.sectionGap),
-            enter = fadeIn(
-                tween(
-                    durationMillis = NuvioTokens.Motion.sheetEnterMillis,
-                    delayMillis = NuvioTokens.Motion.cinematicMillis,
-                ),
-            ),
-        ) {
-            NuvioLoadingIndicator(size = indicatorSize)
-        }
+        NuvioLoadingIndicator(size = NuvioTokens.Space.s40)
     }
 }
