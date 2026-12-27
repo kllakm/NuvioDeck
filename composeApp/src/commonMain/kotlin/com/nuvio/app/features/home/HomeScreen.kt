@@ -1255,7 +1255,12 @@ fun HomeScreen(
         )
 
         val sidebarWidth = if (isDesktop && showHeroSlot) verticalBarWidth() else 0.dp
-        val backdrop = if (isDesktop && showHeroSlot && homeUiState.heroItems.isNotEmpty()) {
+        val backdrop = if (
+            isDesktop &&
+            showHeroSlot &&
+            homeUiState.heroItems.isNotEmpty() &&
+            posterCardStyle.homeBackgroundMode != com.nuvio.app.features.details.MetaScreenBackgroundMode.Normal
+        ) {
             rememberHomeBackdrop(homeUiState.heroItems, posterCardStyle.homeBackgroundMode)
         } else {
             null
